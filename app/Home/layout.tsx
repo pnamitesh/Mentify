@@ -41,13 +41,13 @@ export default function HomeLayout({
                                 <Link href="/Home" className={`${styles.a}`}>Home</Link>
                             </li>
                             <li>
-                                <Link href="/Imagine" className={`${styles.a}`}>Imagine</Link>
+                                <Link href="https://void-ai-self.vercel.app/" className={`${styles.a}`}>Void Ai </Link>
                             </li>
                             <li>
                                 <Link href="/Chat" className={`${styles.a}`}>Council</Link>
                             </li>
                             <li>
-                                <Link href="https://kanugurajesh.github.io" className={`${styles.a}`}>Blog</Link>
+                                <Link href="https://www.verywellmind.com/living-well-7510832" className={`${styles.a}`}>Blog</Link>
                             </li>
                         </ul>
                         <UserButton />

@@ -30,29 +30,57 @@ export default function Home() {
   }
 
   const RequestGemini = async (prompt: any) => {
+    const payload = { userPrompt: prompt };
 
-    const response = await fetch('/api/therapy', {
-      method: 'POST',
-      body: JSON.stringify({ userPrompt: prompt }),
-      headers: {
-        'Content-Type': 'application/json'
+    console.log("[Therapy] Request payload:", payload);
+
+    try {
+      const response = await fetch('/api/therapy', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      })
+
+      const data = await response.json()
+
+      console.log("[Therapy] API response:", {
+        status: response.status,
+        ok: response.ok,
+        data,
+      });
+
+      if (!response.ok || data.error) {
+        toast.error(data.error || "Unable to process the prompt. Please try again.");
+        return;
       }
-    })
 
-    const data = await response.json()
+      if (!data.text) {
+        toast.error("No response from the server!");
+        return;
+      }
 
-    setChatHistory((prevChatHistory) => [
-      ...prevChatHistory,
-      { id: prevChatHistory.length + 1, message: data.text, sender: 'model', time: getDate() }
-    ]);
+      setChatHistory((prevChatHistory) => [
+        ...prevChatHistory,
+        { id: prevChatHistory.length + 1, message: data.text, sender: 'model', time: getDate() }
+      ]);
 
-    setLoading(false)
-
-    setChatHistory((prevChatHistory) => {
-      const updatedChatHistory = [...prevChatHistory];
-      localStorage.setItem('chatHistory', JSON.stringify(updatedChatHistory));
-      return updatedChatHistory;
-    });
+      setChatHistory((prevChatHistory) => {
+        const updatedChatHistory = [...prevChatHistory];
+        localStorage.setItem('chatHistory', JSON.stringify(updatedChatHistory));
+        return updatedChatHistory;
+      });
+    } catch (error) {
+      console.error("[Therapy] Request error:", error);
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Unable to process the prompt. Please try again."
+      );
+    } finally {
+      setLoading(false)
+    }
 
   }
 
@@ -70,11 +98,12 @@ export default function Home() {
 
   // handle click
   const onHandleClick = async () => {
-    setLoading(true)
     if (prompt == "") {
       toast.error("Please enter the prompt")
       return
     }
+
+    setLoading(true)
 
     setChatHistory((prevChatHistory) => [
       ...prevChatHistory,

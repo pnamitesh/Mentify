@@ -90,7 +90,7 @@ export default function Contact() {
               width={25}
               height={25}
             />
-            <p>+91 6281768263</p>
+            <p>+91 8957959391</p>
           </span>
           <span className="flex gap-5 align-center">
             <Image
@@ -100,9 +100,9 @@ export default function Contact() {
               width={25}
               height={25}
             />
-            <p>kanugurajesh3@gmail.com</p>
+            <p>pamitesh2004@gmail.com</p>
           </span>
-          <span className="flex gap-5 align-center">
+          {/* <span className="flex gap-5 align-center">
             <Image
               src="/instagram.png"
               className="hover:scale-110 transition ease-in-out"
@@ -111,12 +111,12 @@ export default function Contact() {
               height={25}
             />
             <Link href="https://www.instagram.com/kanugurajesh/">
-              <p>kanugurajesh</p>
+              <p>amitesh.pn_</p>
             </Link>
-          </span>
+          </span> */}
         </div>
         <div className="flex gap-10">
-          <Link href="https://www.linkedin.com/in/rajesh-kanugu-aba8a3254/">
+          <Link href="https://www.linkedin.com/in/amitesh-pandey-940999219/">
             <Image
               src="/linkedin-contact.png"
               className="hover:scale-110 transition ease-in-out"
@@ -125,7 +125,7 @@ export default function Contact() {
               height={35}
             />
           </Link>
-          <Link href="https://twitter.com/exploringengin1">
+          {/* <Link href="https://twitter.com/exploringengin1">
             <Image
               src="/twitter.png"
               className="hover:scale-110 transition ease-in-out"
@@ -133,8 +133,8 @@ export default function Contact() {
               width={35}
               height={35}
             />
-          </Link>
-          <Link href="https://www.instagram.com/kanugurajesh/">
+          </Link> */}
+          <Link href="https://www.instagram.com/void.speaks_/">
             <Image
               src="/instagram-contact.png"
               className="hover:scale-110 transition ease-in-out"
@@ -143,7 +143,7 @@ export default function Contact() {
               height={35}
             />
           </Link>
-          <Link href="https://github.com/kanugurajesh/">
+          <Link href="https://github.com/pnamitesh">
             <Image
               src="/github-contact.png"
               className="hover:scale-110 transition ease-in-out"

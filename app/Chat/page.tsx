@@ -89,34 +89,50 @@ export default function Home() {
     // set the loading state to true
     setLoading(true);
 
-    // create a post request to the /api/chat endpoint
-    const response = await fetch("api/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        userPrompt: prompt,
-      }),
-    });
+    const payload = {
+      userPrompt: prompt,
+    };
 
-    // get the response from the server
-    const data = await response.json();
+    console.log("[Chat] Request payload:", payload);
 
-    setLoading(false)
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
 
-    if(data.error) {
-      toast.error(data.error);
-      return;
+      const data = await response.json();
+
+      console.log("[Chat] API response:", {
+        status: response.status,
+        ok: response.ok,
+        data,
+      });
+
+      if (!response.ok || data.error) {
+        toast.error(data.error || "Unable to process the prompt. Please try again.");
+        return;
+      }
+
+      if (!data.text) {
+        toast.error("No response from the server!");
+        return;
+      }
+
+      setResponse(data.text);
+    } catch (error) {
+      console.error("[Chat] Request error:", error);
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Unable to process the prompt. Please try again."
+      );
+    } finally {
+      setLoading(false);
     }
-
-    if(data.text === "") {
-      toast.error("No response from the server!");
-      return;
-    }
-
-    // set the response in the state
-    setResponse(data.text);
 
   };
 
